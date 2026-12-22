@@ -16,12 +16,13 @@ jobs:
         uses: step-security/changed-files@v45.0.1
 
       - name: Check changed files
+        env:
+          ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
-          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+          for file in $ALL_CHANGED_FILES; do
             ./gradlew clean run --args="verbose singleChainCheck $file"
           done
 
       - name: Build
         run: |
           ./gradlew run
-
